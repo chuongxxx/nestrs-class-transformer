@@ -2,6 +2,7 @@
 name = "nestrs-class-transformer"
 version = "0.1.3"
 edition = "2024"
+rust-version = "1.90"
 description = "Rust port of @nestjs/class-transformer."
 license = "MIT"
 exclude = ["target/", "target-*/", "*-upstream/", "**/target/", "**/target-*/"]
@@ -19,4 +20,4 @@ once_cell = "1"
 parking_lot = "0.12"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-class-transformer-macros = { path = "../nestrs-class-transformer-macros", package = "nestrs-class-transformer-macros", version = "0.1.1" }
+class-transformer-macros = { package = "nestrs-class-transformer-macros", version = "0.1.1" }

@@ -1,0 +1,782 @@
+[
+  {
+    "kind": "plain",
+    "value": {
+      "count": null,
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": null,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 0,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": " ",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 0,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": " 15 ",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 15,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "1.25",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 1.25,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "0x10",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 16,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "0o10",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 8,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "0b10",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 2,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "bad",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": null,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": "Infinity",
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": null,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": true,
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 1,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": false,
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 0,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": 0,
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 0,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": 23,
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": 23,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": {},
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": null,
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "count": [
+        "1",
+        "2",
+        null
+      ],
+      "displayName": "Ada",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": [
+        1,
+        2,
+        null
+      ],
+      "label": "Ada"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": null
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": null
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": null
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": null
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": ""
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": false
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": ""
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": ""
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": "false"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": true
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": "false"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "false"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": "true"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": true
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": "true"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "true"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": true
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": true
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": true
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "true"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": false
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": false
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": false
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "false"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": 0
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": false
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": 0
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "0"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": -1
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": true
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": -1
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "-1"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": {}
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": true
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": {}
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": "[object Object]"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "live": [
+        0,
+        ""
+      ]
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "live": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "code": [
+        0,
+        ""
+      ]
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "code": [
+        "0",
+        ""
+      ]
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "label": "Ada",
+      "tag": "abc"
+    }
+  },
+  {
+    "kind": "output",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "displayName": "Ada",
+      "tag": "abc"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "groups": []
+    },
+    "expected": {
+      "label": "Ada",
+      "tag": "abc"
+    }
+  },
+  {
+    "kind": "output",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "groups": []
+    },
+    "expected": {
+      "displayName": "Ada",
+      "tag": "abc"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "groups": [
+        "staff"
+      ]
+    },
+    "expected": {
+      "label": "Ada",
+      "staff": "internal",
+      "tag": "ABC"
+    }
+  },
+  {
+    "kind": "output",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "groups": [
+        "staff"
+      ]
+    },
+    "expected": {
+      "displayName": "Ada",
+      "staff": "internal",
+      "tag": "ABC"
+    }
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "groups": [
+        "else"
+      ]
+    },
+    "expected": {
+      "label": "Ada",
+      "tag": "abc"
+    }
+  },
+  {
+    "kind": "output",
+    "value": {
+      "displayName": "Ada",
+      "label": "Ada",
+      "tag": "abc",
+      "staff": "internal",
+      "privateField": "omit"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "groups": [
+        "else"
+      ]
+    },
+    "expected": {
+      "displayName": "Ada",
+      "tag": "abc"
+    }
+  },
+  {
+    "kind": "defaults",
+    "value": {},
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "exposeDefaultValues": true
+    },
+    "expected": {
+      "count": 7
+    }
+  },
+  {
+    "kind": "defaults",
+    "value": {
+      "count": null
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "exposeDefaultValues": true
+    },
+    "expected": {
+      "count": null
+    }
+  },
+  {
+    "kind": "defaults",
+    "value": {
+      "count": "11"
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false,
+      "exposeDefaultValues": true
+    },
+    "expected": {
+      "count": 11
+    }
+  },
+  {
+    "kind": "plain",
+    "value": [
+      {
+        "displayName": "A",
+        "count": "3",
+        "unknown": 1
+      },
+      {
+        "displayName": "B",
+        "count": null
+      }
+    ],
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": [
+      {
+        "count": 3,
+        "label": "A"
+      },
+      {
+        "count": null,
+        "label": "B"
+      }
+    ]
+  },
+  {
+    "kind": "plain",
+    "value": {
+      "displayName": "Ada",
+      "count": null,
+      "unknown": 1
+    },
+    "options": {
+      "excludeExtraneousValues": true,
+      "exposeUnsetFields": false
+    },
+    "expected": {
+      "count": null,
+      "label": "Ada"
+    }
+  }
+]
