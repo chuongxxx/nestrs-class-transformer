@@ -73,7 +73,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "nestrs-class-transformer"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "indexmap",
  "nestrs-class-transformer-macros",
@@ -85,9 +85,9 @@ dependencies = [
 
 [[package]]
 name = "nestrs-class-transformer-macros"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "622a812a82ef08496c90d60c07e9f8fdb4fde44c47ca334b3538b1c9b3d3d43b"
+checksum = "7dce61262fa65852f5a47b272e93246ed0cb7a1df9bb8e45c8486d166ba47d57"
 dependencies = [
  "proc-macro2",
  "quote",
