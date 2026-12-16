@@ -38,6 +38,9 @@ impl TransformOperationExecutor {
                     })
                     .collect(),
             ),
+            value if !isMap && matches!(targetType, Some("String" | "Number" | "Boolean")) => {
+                transformPrimitive(value, targetType.unwrap())
+            }
             Value::Object(object) => self.transformObject(source, object, targetType, isMap, level),
             primitive => primitive,
         }
@@ -62,8 +65,10 @@ impl TransformOperationExecutor {
             }
 
             let (value_key, new_value_key, property_name) = self.resolveNames(targetType, &key);
-            let sub_value = object.get(&value_key).cloned().unwrap_or(Value::Null);
-            let sub_source = new_value.get(&value_key).cloned();
+            let incoming = object.get(&value_key);
+            let is_missing = incoming.is_none();
+            let sub_value = incoming.cloned().unwrap_or(Value::Null);
+            let sub_source = new_value.get(&new_value_key).cloned();
             let type_name = self.findType(targetType, &property_name);
 
             let transform_key = if self.transformationType == TransformationType::PLAIN_TO_CLASS {
@@ -72,6 +77,7 @@ impl TransformOperationExecutor {
                 key.clone()
             };
 
+            let mut has_default = false;
             let final_value = if self.transformationType == TransformationType::CLASS_TO_PLAIN {
                 let original = object
                     .get(&transform_key)
@@ -96,8 +102,8 @@ impl TransformOperationExecutor {
                     false,
                     level + 1,
                 )
-            } else if sub_value.is_null() && self.options.exposeDefaultValues {
-                targetType
+            } else if is_missing && self.options.exposeDefaultValues {
+                let default = targetType
                     .and_then(|target| {
                         withDefaultMetadataStorage(|storage| {
                             storage
@@ -105,7 +111,9 @@ impl TransformOperationExecutor {
                                 .and_then(|metadata| metadata.defaultValue)
                         })
                     })
-                    .unwrap_or(Value::Null)
+                    .or(sub_source);
+                has_default = default.is_some();
+                default.unwrap_or(Value::Null)
             } else {
                 let transformed = self.transform(
                     sub_source,
@@ -123,7 +131,13 @@ impl TransformOperationExecutor {
                 )
             };
 
-            if !final_value.is_null() || self.options.exposeUnsetFields {
+            // JSON has no undefined. Null supplied by the caller is always
+            // distinct from a missing key; only the latter is an unset field.
+            if !is_missing
+                || has_default
+                || !final_value.is_null()
+                || self.options.exposeUnsetFields
+            {
                 new_value.insert(new_value_key, final_value);
             }
         }
@@ -202,17 +216,20 @@ impl TransformOperationExecutor {
             });
         }
 
-        if let Some(option_groups) = &self.options.groups {
-            if !option_groups.is_empty() {
-                metadatas.retain(|metadata| {
-                    metadata
-                        .options
-                        .groups
-                        .as_ref()
-                        .map(|groups| groups.iter().any(|group| option_groups.contains(group)))
-                        .unwrap_or(true)
-                });
-            }
+        if let Some(option_groups) = self
+            .options
+            .groups
+            .as_ref()
+            .filter(|groups| !groups.is_empty())
+        {
+            metadatas.retain(|metadata| {
+                metadata
+                    .options
+                    .groups
+                    .as_ref()
+                    .map(|groups| groups.iter().any(|group| option_groups.contains(group)))
+                    .unwrap_or(true)
+            });
         } else {
             metadatas.retain(|metadata| {
                 metadata
@@ -323,25 +340,28 @@ impl TransformOperationExecutor {
                     });
                 }
 
-                if let Some(option_groups) = &self.options.groups {
-                    if !option_groups.is_empty() {
-                        keys.retain(|key| {
-                            withDefaultMetadataStorage(|storage| {
-                                storage.findExposeMetadata(target, key)
-                            })
-                            .map(|metadata| {
-                                metadata
-                                    .options
-                                    .groups
-                                    .as_ref()
-                                    .map(|groups| {
-                                        groups.iter().any(|group| option_groups.contains(group))
-                                    })
-                                    .unwrap_or(true)
-                            })
-                            .unwrap_or(true)
-                        });
-                    }
+                if let Some(option_groups) = self
+                    .options
+                    .groups
+                    .as_ref()
+                    .filter(|groups| !groups.is_empty())
+                {
+                    keys.retain(|key| {
+                        withDefaultMetadataStorage(|storage| {
+                            storage.findExposeMetadata(target, key)
+                        })
+                        .map(|metadata| {
+                            metadata
+                                .options
+                                .groups
+                                .as_ref()
+                                .map(|groups| {
+                                    groups.iter().any(|group| option_groups.contains(group))
+                                })
+                                .unwrap_or(true)
+                        })
+                        .unwrap_or(true)
+                    });
                 } else {
                     keys.retain(|key| {
                         withDefaultMetadataStorage(|storage| {
@@ -373,4 +393,86 @@ impl TransformOperationExecutor {
         }
         unique
     }
+}
+
+fn transformPrimitive(value: Value, target: &str) -> Value {
+    if value.is_null() {
+        return value;
+    }
+    match target {
+        "String" => Value::String(match value {
+            Value::String(value) => value,
+            Value::Object(_) => "[object Object]".into(),
+            Value::Number(value) => value
+                .as_i64()
+                .map(|v| v.to_string())
+                .or_else(|| value.as_u64().map(|v| v.to_string()))
+                .or_else(|| {
+                    value
+                        .as_f64()
+                        .map(|v| if v == 0.0 { "0".into() } else { v.to_string() })
+                })
+                .unwrap_or_else(|| value.to_string()),
+            scalar => scalar.to_string(),
+        }),
+        "Boolean" => Value::Bool(match value {
+            Value::String(value) => !value.is_empty(),
+            Value::Bool(value) => value,
+            Value::Number(value) => value.as_f64().is_some_and(|value| value != 0.0),
+            _ => true,
+        }),
+        "Number" => match value {
+            Value::Number(_) => value,
+            Value::Bool(value) => Value::from(u8::from(value)),
+            Value::String(value) => {
+                let value = value.trim_matches(|c: char| {
+                    matches!(c, '\u{0009}'..='\u{000D}' | '\u{0020}' | '\u{00A0}' |
+                        '\u{1680}' | '\u{2000}'..='\u{200A}' | '\u{2028}' | '\u{2029}' |
+                        '\u{202F}' | '\u{205F}' | '\u{3000}' | '\u{FEFF}')
+                });
+                if value.is_empty() {
+                    return Value::from(0);
+                }
+                let radix = [
+                    ("0x", 16),
+                    ("0X", 16),
+                    ("0o", 8),
+                    ("0O", 8),
+                    ("0b", 2),
+                    ("0B", 2),
+                ]
+                .into_iter()
+                .find_map(|(prefix, radix)| value.strip_prefix(prefix).map(|v| (v, radix)));
+                let number = if let Some((digits, radix)) = radix {
+                    (!digits.is_empty()).then_some(digits).and_then(|digits| {
+                        digits.chars().try_fold(0.0, |n, c| {
+                            c.to_digit(radix)
+                                .map(|digit| n * f64::from(radix) + f64::from(digit))
+                        })
+                    })
+                } else {
+                    value.parse::<f64>().ok()
+                };
+                number.map(jsonNumber).unwrap_or(Value::Null)
+            }
+            _ => Value::Null,
+        },
+        _ => value,
+    }
+}
+
+fn jsonNumber(value: f64) -> Value {
+    // Use integral JSON tokens for Serde integer DTOs. Strict ranges avoid
+    // overflow at the f64 boundaries, which round i64::MAX/u64::MAX up.
+    if value.fract() == 0.0 && value.is_finite() {
+        if value >= i64::MIN as f64 && value < -(i64::MIN as f64) {
+            return Value::from(value as i64);
+        }
+        if value >= 0.0 && value < (u64::MAX as f64) {
+            return Value::from(value as u64);
+        }
+    }
+    serde_json::Number::from_f64(value)
+        .map(Value::Number)
+        .unwrap_or(Value::Null)
 }

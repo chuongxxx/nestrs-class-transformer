@@ -162,7 +162,26 @@ impl ClassTransformer {
     where
         T: DeserializeOwned + Default + 'static,
     {
-        self.plainToInstance(serde_json::from_str(json)?, options)
+        self.plainToInstanceArray(serde_json::from_str(json)?, options)
+    }
+
+    /// Transform a JSON array using the metadata of each element type.
+    pub fn plainToInstanceArray<T>(
+        &self,
+        plain: Value,
+        options: Option<ClassTransformOptions>,
+    ) -> serde_json::Result<Vec<T>>
+    where
+        T: DeserializeOwned + 'static,
+    {
+        let value = self.transformValue(
+            TransformationType::PLAIN_TO_CLASS,
+            None,
+            plain,
+            Some(std::any::type_name::<T>()),
+            options,
+        );
+        serde_json::from_value(value)
     }
 
     fn transformValue(

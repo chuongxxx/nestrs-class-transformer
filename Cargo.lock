@@ -86,6 +86,8 @@ dependencies = [
 [[package]]
 name = "nestrs-class-transformer-macros"
 version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "622a812a82ef08496c90d60c07e9f8fdb4fde44c47ca334b3538b1c9b3d3d43b"
 dependencies = [
  "proc-macro2",
  "quote",

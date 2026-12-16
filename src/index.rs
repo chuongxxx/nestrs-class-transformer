@@ -110,3 +110,14 @@ where
 {
     ClassTransformer::new().deserializeArray(json, options)
 }
+
+/// Apply T's transformation metadata independently to each element.
+pub fn plainToInstanceArray<T>(
+    plain: serde_json::Value,
+    options: Option<crate::ClassTransformOptions>,
+) -> serde_json::Result<Vec<T>>
+where
+    T: serde::de::DeserializeOwned + 'static,
+{
+    crate::ClassTransformer::new().plainToInstanceArray(plain, options)
+}
